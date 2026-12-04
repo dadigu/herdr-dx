@@ -7,7 +7,7 @@
 //   ==highlight== and #tags.
 // Slow things (images, embedded notes, the vault's frontmatter index for
 // Dataview) load once into view.assets and redraw when ready.
-import { div, svg, image } from "gpui-kit";
+import { div, image } from "gpui-kit";
 import { h_flex, v_flex, TextView } from "gpui-base";
 import { exec, readTextFile, writeTextFile, appHome } from "herdr";
 import { C, T, resolveLink, setOpenNote, noteName } from "./lib.js";

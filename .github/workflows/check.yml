@@ -5,7 +5,8 @@ jobs:
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
-      - run: brew install gitleaks shellcheck biome
+      - run: brew install gitleaks shellcheck
+      - run: npm install -g @biomejs/biome@2.6.10
       - run: scripts/check.sh
         env:
           CI: "1"
@@ -15,7 +16,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get install -y shellcheck rsync
-      - run: npm install -g @biomejs/biome@1.9.4
+      - run: npm install -g @biomejs/biome@2.6.10
       - run: scripts/check.sh shape && scripts/check.sh code && scripts/check.sh install
         env:
           CI: "1"

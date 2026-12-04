@@ -179,7 +179,7 @@ export default class Palette extends View {
     r.act();
   }
 
-  render(cx) {
+  render(_cx) {
     const res = this.results();
     this.sel = Math.max(0, Math.min(this.sel, res.length - 1));
     this.top = this.top ?? 0;

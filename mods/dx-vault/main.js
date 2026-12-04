@@ -16,7 +16,7 @@
 import { View, div, svg } from "gpui-kit";
 import { h_flex, v_flex, InputState, Input } from "gpui-base";
 import { props, run, exec, hc, readTextFile, shared, setShared, nextCommand, focused, watchFolder, layout, notify, home, appHome, terminals } from "herdr";
-import { pulse, findNode, sleep, copyText, openPath, shellArgv, missing, STAT_SH } from "./kit.js";
+import { pulse, findNode, sleep, copyText, openPath, missing, STAT_SH } from "./kit.js";
 import { renderBody, parsed, LINK_HOST } from "./render.js";
 import { C, T, ICON, VAULT_LAYOUT, loadVaults, currentVault, openVault, leaveVault, indexVault, resolveLink, obsidianUri, ago, openNote, setOpenNote, vaultTerminal, noteName } from "./lib.js";
 

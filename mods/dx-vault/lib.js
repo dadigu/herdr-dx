@@ -1,6 +1,6 @@
 // Shared bits for the vault mod: which vaults exist, which one is shown,
 // the note index, and opening/leaving vault mode.
-import { exec, home, readTextFile, spaces, agents, panes, run, shared, setShared, knownAgents } from "herdr";
+import { exec, home, spaces, agents, panes, run, shared, setShared, knownAgents } from "herdr";
 import { C, T, ICON, ago as kitAgo, LAYOUT, obsidianConfig, STAT_SH, expandHome } from "./kit.js";
 import { config, asList } from "./kit-config.js";
 

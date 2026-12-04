@@ -6,7 +6,7 @@
 // After an action (even a failed one): shared "dx-prs.changed" so the panel
 // refreshes; on success a toast.
 import { div, svg } from "gpui-kit";
-import { h_flex, v_flex, TextView, TextareaState, Textarea } from "gpui-base";
+import { h_flex, v_flex, TextareaState, Textarea } from "gpui-base";
 import { exec, run, closeOverlay, notify, setShared, shared, appHome } from "herdr";
 import * as fs from "fs/promises";
 import { C, T, ICON, pulse, openUrl, isMac } from "./kit.js";
@@ -97,14 +97,13 @@ const NOT_TICKET = /^(fix|feat|wip|hot|chore|test|docs|ci|v)$/i;
 function ticketOf(pr, body, workspace) {
   const url = /https:\/\/linear\.app\/[\w-]+\/issue\/([A-Za-z]+-\d+)[^\s)\]]*/.exec(body ?? "");
   if (url) return { key: url[1].toUpperCase(), url: url[0] };
-  const m = /(?:^|[\/_-])([a-z]{2,5})-(\d{1,5})(?=$|[\/_-])/i.exec(pr.head ?? "");
+  const m = /(?:^|[/_-])([a-z]{2,5})-(\d{1,5})(?=$|[/_-])/i.exec(pr.head ?? "");
   if (workspace && m && !NOT_TICKET.test(m[1])) { const key = `${m[1]}-${m[2]}`.toUpperCase(); return { key, url: `https://linear.app/${workspace}/issue/${key}` }; }
   return null;
 }
 
 // ---- small pieces ----
 
-const kbdText = (k, color = C.overlay2) => div().flex_none().font_weight(700).text_color(color).child(k);
 const hints = (list) => list.map(([k, l]) => hint(k, l, true));
 
 function button(id, label, { primary = false, disabled = false } = {}, action) {
@@ -625,8 +624,8 @@ export class Dialog {
         .child(div().truncate().text_color(at ? C.text : C.subtext0).child(it.text || "(no text)")));
     };
     const nT = this.threads?.length ?? 0;
-    if (nT) this.threads.forEach((it, i) => blocks.push([`r${i}`, row(it, i)]));
-    if (this.comments?.length) { blocks.push(["lc", label("lc", "RECENT COMMENTS", this.comments.length)]); this.comments.forEach((it, j) => blocks.push([`r${nT + j}`, row(it, nT + j)])); }
+    if (nT) this.threads.forEach((it, i) => { blocks.push([`r${i}`, row(it, i)]); });
+    if (this.comments?.length) { blocks.push(["lc", label("lc", "RECENT COMMENTS", this.comments.length)]); this.comments.forEach((it, j) => { blocks.push([`r${nT + j}`, row(it, nT + j)]); }); }
 
     // Row offsets inside the scrolled content (card padding 12, title, gap 8 between blocks).
     const GAP = 6;
@@ -697,7 +696,7 @@ export class Dialog {
       if (this.behind > 0) x.chips.push(pill("hb", `${this.behind} behind`, C.peach, `${C.peach}1f`));
       const t = this.ticket;
       if (t) x.chips.push(pill("hl", t.url ? `${t.key} ↗` : t.key, C.lavender, `${C.lavender}1f`, { onClick: t.url ? () => openUrl(t.url) : null }));
-      (d.labels?.nodes ?? []).forEach((l, i) => x.chips.push(pill(`lb-${i}`, l.name, C.subtext1, T, { round: 10, dot: `#${l.color}`, border: C.surface1 })));
+      (d.labels?.nodes ?? []).forEach((l, i) => { x.chips.push(pill(`lb-${i}`, l.name, C.subtext1, T, { round: 10, dot: `#${l.color}`, border: C.surface1 })); });
     }
 
     // Scrolled by hand (j/k, d/u, wheel): the content slides up inside a clipped view.

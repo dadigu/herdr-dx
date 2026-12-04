@@ -15,7 +15,7 @@
 // handles dx-inbox.focus / dx-inbox.refresh.
 import { View, div, svg } from "gpui-kit";
 import { h_flex, v_flex, ScrollHandle } from "gpui-base";
-import { exec, setBadge, readTextFile, home, checking, window } from "herdr";
+import { exec, setBadge, checking, window } from "herdr";
 import { C, T, ICON, ago, setSharedIfChanged, missing, openUrl, isMac } from "./kit.js";
 import { config } from "./kit-config.js";
 import { panelFocus, panelLeave, commandLoop, listKeys, copyFlash, reveal, syncedText, panelHeader, seg, segBar, panelFooter, errorCard, listRow, emptyState, setupState, panelCard, watchBlur } from "./kit-panel.js";

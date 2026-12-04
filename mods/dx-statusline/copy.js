@@ -77,7 +77,7 @@ export class CopyMode {
       if (!(last >= 0)) throw new Error("no rows");
       this.base = Math.max(0, last - rows + 1);
       this.lines = lines;
-    } catch (e) { this.lines = null; }
+    } catch { this.lines = null; }
     this.publish();
   }
 
