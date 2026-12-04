@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.1](https://github.com/dadigu/herdr-dx/compare/v0.1.0...v0.1.1) (2026-12-04)
+
+
+### Docs
+
+* describe the main ruleset ([#3](https://github.com/dadigu/herdr-dx/issues/3)) ([7fcf150](https://github.com/dadigu/herdr-dx/commit/7fcf15010c64032f3f215bfcac32c7eca7237e5f))
+
 ## 0.1.0 (2026-12-04)
 
 
