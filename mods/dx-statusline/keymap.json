@@ -1,0 +1,643 @@
+{
+  "//": "Default keys. Users change them in dx.toml [keys.*] (see dx.example.toml, built from this file).",
+  "groups": [
+    {
+      "name": "Panes",
+      "keys": [
+        {
+          "key": "h",
+          "do": "pane.swap:left",
+          "label": "swap ←",
+          "in": "code"
+        },
+        {
+          "key": "j",
+          "do": "pane.swap:down",
+          "label": "swap ↓",
+          "in": "code"
+        },
+        {
+          "key": "k",
+          "do": "pane.swap:up",
+          "label": "swap ↑",
+          "in": "code"
+        },
+        {
+          "key": "l",
+          "do": "pane.swap:right",
+          "label": "swap →",
+          "in": "code"
+        },
+        {
+          "key": "v",
+          "do": "pane.split:right",
+          "label": "split right",
+          "bar": true,
+          "in": "code"
+        },
+        {
+          "key": "-",
+          "do": "pane.split:down",
+          "label": "split down",
+          "bar": true,
+          "in": "code"
+        },
+        {
+          "key": "x",
+          "do": "pane.close",
+          "label": "close pane",
+          "bar": true,
+          "in": "code"
+        },
+        {
+          "key": "m",
+          "do": "pane.zoom",
+          "label": "zoom",
+          "bar": true,
+          "in": "code"
+        },
+        {
+          "key": "m",
+          "do": "dx-statusline.vault-max",
+          "label": "maximise",
+          "in": "vault"
+        },
+        {
+          "key": "c",
+          "do": "dx-vault.scratch:code",
+          "label": "code",
+          "bar": true,
+          "in": "vault"
+        },
+        {
+          "key": "`",
+          "do": "dx-vault.scratch:shell",
+          "label": "shell",
+          "bar": true,
+          "in": "vault"
+        },
+        {
+          "key": "r",
+          "do": "dx-statusline.resize",
+          "label": "resize mode",
+          "bar": true,
+          "in": "code"
+        },
+        {
+          "key": "z",
+          "do": "dx-statusline.zen",
+          "label": "zen mode",
+          "bar": true,
+          "in": "code"
+        }
+      ]
+    },
+    {
+      "name": "Layers",
+      "keys": [
+        {
+          "key": "t",
+          "label": "+tabs",
+          "bar": true,
+          "keys": [
+            {
+              "key": "c",
+              "do": "tab.new",
+              "label": "create"
+            },
+            {
+              "key": "r",
+              "do": "tab.rename",
+              "label": "rename"
+            },
+            {
+              "key": "x",
+              "do": "tab.close",
+              "label": "close"
+            },
+            {
+              "key": "n",
+              "do": "tab.next",
+              "label": "next"
+            },
+            {
+              "key": "p",
+              "do": "tab.prev",
+              "label": "prev"
+            },
+            {
+              "key": "1",
+              "do": "tab.select:1",
+              "label": "go to"
+            },
+            {
+              "key": "2",
+              "do": "tab.select:2",
+              "label": "go to"
+            },
+            {
+              "key": "3",
+              "do": "tab.select:3",
+              "label": "go to"
+            },
+            {
+              "key": "4",
+              "do": "tab.select:4",
+              "label": "go to"
+            },
+            {
+              "key": "5",
+              "do": "tab.select:5",
+              "label": "go to"
+            },
+            {
+              "key": "6",
+              "do": "tab.select:6",
+              "label": "go to"
+            },
+            {
+              "key": "7",
+              "do": "tab.select:7",
+              "label": "go to"
+            },
+            {
+              "key": "8",
+              "do": "tab.select:8",
+              "label": "go to"
+            },
+            {
+              "key": "9",
+              "do": "tab.select:9",
+              "label": "go to"
+            }
+          ],
+          "in": "code"
+        },
+        {
+          "key": "s",
+          "label": "+spaces",
+          "bar": true,
+          "keys": [
+            {
+              "key": "c",
+              "do": "space.new",
+              "label": "create"
+            },
+            {
+              "key": "r",
+              "do": "space.rename",
+              "label": "rename"
+            },
+            {
+              "key": "x",
+              "do": "space.close",
+              "label": "close"
+            },
+            {
+              "key": "n",
+              "do": "dx-statusline.space-next",
+              "label": "next"
+            },
+            {
+              "key": "p",
+              "do": "dx-statusline.space-prev",
+              "label": "prev"
+            },
+            {
+              "key": "f",
+              "do": "mod.open:picker",
+              "label": "projects"
+            },
+            {
+              "key": "1",
+              "do": "dx-statusline.space-1",
+              "label": "go to"
+            },
+            {
+              "key": "2",
+              "do": "dx-statusline.space-2",
+              "label": "go to"
+            },
+            {
+              "key": "3",
+              "do": "dx-statusline.space-3",
+              "label": "go to"
+            },
+            {
+              "key": "4",
+              "do": "dx-statusline.space-4",
+              "label": "go to"
+            },
+            {
+              "key": "5",
+              "do": "dx-statusline.space-5",
+              "label": "go to"
+            },
+            {
+              "key": "6",
+              "do": "dx-statusline.space-6",
+              "label": "go to"
+            },
+            {
+              "key": "7",
+              "do": "dx-statusline.space-7",
+              "label": "go to"
+            },
+            {
+              "key": "8",
+              "do": "dx-statusline.space-8",
+              "label": "go to"
+            },
+            {
+              "key": "9",
+              "do": "dx-statusline.space-9",
+              "label": "go to"
+            }
+          ],
+          "in": "code"
+        },
+        {
+          "key": "o",
+          "label": "+open",
+          "bar": true,
+          "keys": [
+            {
+              "key": "a",
+              "do": {
+                "panel": "agenda",
+                "focus": true
+              },
+              "label": "agenda",
+              "in": "code"
+            },
+            {
+              "key": "f",
+              "do": {
+                "panel": "files",
+                "focus": true
+              },
+              "label": "files panel",
+              "in": "code"
+            },
+            {
+              "key": "g",
+              "do": {
+                "panel": "changes",
+                "focus": true
+              },
+              "label": "changes panel",
+              "in": "code"
+            },
+            {
+              "key": "n",
+              "do": {
+                "panel": "inbox",
+                "focus": true
+              },
+              "label": "inbox",
+              "in": "code"
+            },
+            {
+              "key": "p",
+              "do": {
+                "panel": "prs",
+                "focus": true
+              },
+              "label": "pull requests",
+              "in": "code"
+            },
+            {
+              "key": ",",
+              "do": "app.settings",
+              "label": "settings"
+            }
+          ]
+        },
+        {
+          "key": "w",
+          "label": "+vaults",
+          "bar": true,
+          "keys": [
+            {
+              "key": "1",
+              "do": "dx-vault.open:1",
+              "vault": 1,
+              "label": "vault 1"
+            },
+            {
+              "key": "2",
+              "do": "dx-vault.open:2",
+              "vault": 2,
+              "label": "vault 2"
+            },
+            {
+              "key": "3",
+              "do": "dx-vault.open:3",
+              "vault": 3,
+              "label": "vault 3"
+            },
+            {
+              "key": "4",
+              "do": "dx-vault.open:4",
+              "vault": 4,
+              "label": "vault 4"
+            },
+            {
+              "key": "5",
+              "do": "dx-vault.open:5",
+              "vault": 5,
+              "label": "vault 5"
+            },
+            {
+              "key": "c",
+              "do": "dx-vault.back",
+              "label": "back to code",
+              "in": "vault"
+            },
+            {
+              "key": "f",
+              "do": "dx-vault.focus-part:browser",
+              "label": "focus notes",
+              "in": "vault"
+            },
+            {
+              "key": "e",
+              "do": "dx-vault.edit-open",
+              "label": "edit note",
+              "in": "vault"
+            },
+            {
+              "key": "a",
+              "do": "dx-vault.ask-open",
+              "label": "ask agent",
+              "in": "vault"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Navigate",
+      "keys": [
+        {
+          "key": "n",
+          "do": "tab.next",
+          "label": "next tab",
+          "in": "code"
+        },
+        {
+          "key": "p",
+          "do": "tab.prev",
+          "label": "prev tab",
+          "in": "code"
+        },
+        {
+          "key": "shift-j",
+          "do": "dx-statusline.space-next",
+          "label": "next space",
+          "vaultLabel": "next vault"
+        },
+        {
+          "key": "shift-k",
+          "do": "dx-statusline.space-prev",
+          "label": "prev space",
+          "vaultLabel": "prev vault"
+        },
+        {
+          "key": "a",
+          "do": "agent.next",
+          "label": "next agent",
+          "in": "code"
+        },
+        {
+          "key": "shift-a",
+          "do": "agent.prev",
+          "label": "prev agent",
+          "in": "code"
+        },
+        {
+          "key": "1",
+          "do": "tab.select:1",
+          "label": "tab",
+          "in": "code"
+        },
+        {
+          "key": "2",
+          "do": "tab.select:2",
+          "label": "tab",
+          "in": "code"
+        },
+        {
+          "key": "3",
+          "do": "tab.select:3",
+          "label": "tab",
+          "in": "code"
+        },
+        {
+          "key": "4",
+          "do": "tab.select:4",
+          "label": "tab",
+          "in": "code"
+        },
+        {
+          "key": "5",
+          "do": "tab.select:5",
+          "label": "tab",
+          "in": "code"
+        },
+        {
+          "key": "6",
+          "do": "tab.select:6",
+          "label": "tab",
+          "in": "code"
+        },
+        {
+          "key": "7",
+          "do": "tab.select:7",
+          "label": "tab",
+          "in": "code"
+        },
+        {
+          "key": "8",
+          "do": "tab.select:8",
+          "label": "tab",
+          "in": "code"
+        },
+        {
+          "key": "9",
+          "do": "tab.select:9",
+          "label": "tab",
+          "in": "code"
+        },
+        {
+          "key": "shift-1",
+          "do": "dx-statusline.space-1",
+          "label": "space",
+          "vaultLabel": "vault"
+        },
+        {
+          "key": "shift-2",
+          "do": "dx-statusline.space-2",
+          "label": "space",
+          "vaultLabel": "vault"
+        },
+        {
+          "key": "shift-3",
+          "do": "dx-statusline.space-3",
+          "label": "space",
+          "vaultLabel": "vault"
+        },
+        {
+          "key": "shift-4",
+          "do": "dx-statusline.space-4",
+          "label": "space",
+          "vaultLabel": "vault"
+        },
+        {
+          "key": "shift-5",
+          "do": "dx-statusline.space-5",
+          "label": "space",
+          "vaultLabel": "vault"
+        },
+        {
+          "key": "shift-6",
+          "do": "dx-statusline.space-6",
+          "label": "space",
+          "vaultLabel": "vault"
+        },
+        {
+          "key": "shift-7",
+          "do": "dx-statusline.space-7",
+          "label": "space",
+          "vaultLabel": "vault"
+        },
+        {
+          "key": "shift-8",
+          "do": "dx-statusline.space-8",
+          "label": "space",
+          "vaultLabel": "vault"
+        },
+        {
+          "key": "shift-9",
+          "do": "dx-statusline.space-9",
+          "label": "space",
+          "vaultLabel": "vault"
+        }
+      ]
+    },
+    {
+      "name": "App",
+      "keys": [
+        {
+          "key": "space",
+          "do": "dx-statusline.copy",
+          "label": "copy mode",
+          "bar": true
+        },
+        {
+          "key": ":",
+          "do": "mod.open:dx-palette",
+          "label": "command palette",
+          "bar": true
+        },
+        {
+          "key": "f",
+          "do": "mod.open:picker",
+          "label": "projects"
+        },
+        {
+          "key": "b",
+          "do": "layout.toggle:sidebar",
+          "label": "sidebar"
+        },
+        {
+          "key": "shift-b",
+          "do": "layout.toggle:panel",
+          "label": "right panel",
+          "in": "code"
+        },
+        {
+          "key": "enter",
+          "do": "dx-statusline.scratch",
+          "label": "scratch shell"
+        },
+        {
+          "key": "shift-/",
+          "do": "app.help",
+          "label": "all keys",
+          "bar": true
+        },
+        {
+          "key": "shift-t",
+          "label": "+theme",
+          "keys": [
+            {
+              "key": "c",
+              "do": "dx-statusline.theme:catppuccin",
+              "label": "Catppuccin"
+            },
+            {
+              "key": "t",
+              "do": "dx-statusline.theme:tokyo-night",
+              "label": "Tokyo Night"
+            },
+            {
+              "key": "r",
+              "do": "dx-statusline.theme:rose-pine",
+              "label": "Rosé Pine"
+            },
+            {
+              "key": "g",
+              "do": "dx-statusline.theme:gruvbox",
+              "label": "Gruvbox"
+            },
+            {
+              "key": "o",
+              "do": "dx-statusline.theme:nord",
+              "label": "Nord"
+            },
+            {
+              "key": "d",
+              "do": "dx-statusline.theme:dracula",
+              "label": "Dracula"
+            },
+            {
+              "key": "v",
+              "do": "dx-statusline.theme:next-variant",
+              "label": "next variant"
+            },
+            {
+              "key": "n",
+              "do": "dx-statusline.theme:next",
+              "label": "next theme"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "resize": {
+    "h": "border:left",
+    "j": "border:down",
+    "k": "border:up",
+    "l": "border:right",
+    "left": "border:left",
+    "down": "border:down",
+    "up": "border:up",
+    "right": "border:right",
+    "shift-h": "border:left:big",
+    "shift-j": "border:down:big",
+    "shift-k": "border:up:big",
+    "shift-l": "border:right:big",
+    "[": "sidebar:shrink",
+    "]": "sidebar:grow",
+    "shift-[": "panel:grow",
+    "shift-]": "panel:shrink",
+    "0": "reset",
+    "escape": "exit",
+    "enter": "exit",
+    "q": "exit",
+    "r": "exit",
+    "ctrl-space": "exit"
+  }
+}

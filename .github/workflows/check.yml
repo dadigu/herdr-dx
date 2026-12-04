@@ -1,0 +1,21 @@
+name: check
+on: [push, pull_request]
+jobs:
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install gitleaks shellcheck biome
+      - run: scripts/check.sh
+        env:
+          CI: "1"
+  # Linux: GNU tools (stat, find, sed) and the install. Privacy runs once, above.
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get install -y shellcheck rsync
+      - run: npm install -g @biomejs/biome@1.9.4
+      - run: scripts/check.sh shape && scripts/check.sh code && scripts/check.sh install
+        env:
+          CI: "1"

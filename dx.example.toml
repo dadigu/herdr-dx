@@ -1,0 +1,149 @@
+# dx suite settings. Lives in Herdr's folder: ~/.config/herdr-app/dx.toml
+#
+# Every setting below is commented out at its default. Uncomment a line to
+# change it; saving applies it. ⌃␣ ? lists every key. Secrets (API keys) go in
+# .env, not here. Details: docs/config.md in the herdr-dx repo.
+
+[github]
+# Orgs whose open PRs also show under Pull requests › All.
+# orgs = ["my-company"]
+
+# Where "review" (↵ in Pull requests) looks for a local checkout: <root>/<repo>.
+# repos_roots = ["~/Development", "~/code", "~/src", "~/projects", "~"]
+
+[linear]
+# Workspace URL slug (linear.app/<slug>) for ticket links in PR previews.
+# Learned from the API when LINEAR_API_KEY is set in .env.
+# workspace = "my-company"
+
+[vaults]
+# Obsidian vaults come from Obsidian itself. List some first (the rest A–Z), or hide some.
+# order = ["Work", "Personal"]
+# hide = ["Archive"]
+
+# Folders of markdown notes to use as vaults too, Obsidian or not.
+# paths = ["~/notes"]
+
+# ── Keys ─────────────────────────────────────────────────────────────────────
+# A key is "a", "shift-a", "ctrl-a", "space", "enter", "escape", or a symbol.
+# A value is an action, { do = "<action>", label = "<shown in the hints>" },
+# or "" to unbind. A string keeps the default label. Actions: herdr-app
+# commands, and the dx ones in docs/keys.md.
+
+# ⌃␣ then a key. o.p is ⌃␣ o p. A new key joins the App group; a new
+# group can name itself: g._label = "+git".
+[keys.prefix]
+
+# Panes
+# h = "pane.swap:left"                        # swap ←
+# j = "pane.swap:down"                        # swap ↓
+# k = "pane.swap:up"                          # swap ↑
+# l = "pane.swap:right"                       # swap →
+# v = "pane.split:right"                      # split right
+# - = "pane.split:down"                       # split down
+# x = "pane.close"                            # close pane
+# m = "pane.zoom"                             # zoom
+# r = "dx-statusline.resize"                  # resize mode
+# z = "dx-statusline.zen"                     # zen mode
+
+# Navigate
+# n = "tab.next"                              # next tab
+# p = "tab.prev"                              # prev tab
+# shift-j = "dx-statusline.space-next"        # next space
+# shift-k = "dx-statusline.space-prev"        # prev space
+# a = "agent.next"                            # next agent
+# shift-a = "agent.prev"                      # prev agent
+# 1 = "tab.select:1"                          # tab; 1–9 the same
+# shift-1 = "dx-statusline.space-1"           # space; 1–9 the same
+
+# App
+# space = "dx-statusline.copy"                # copy mode
+# ":" = "mod.open:dx-palette"                 # command palette
+# f = "mod.open:picker"                       # projects
+# b = "layout.toggle:sidebar"                 # sidebar
+# shift-b = "layout.toggle:panel"             # right panel
+# enter = "dx-statusline.scratch"             # scratch shell
+# "shift-/" = "app.help"                      # all keys
+
+# ⌃␣ t …: tabs
+# t.c = "tab.new"                             # create
+# t.r = "tab.rename"                          # rename
+# t.x = "tab.close"                           # close
+# t.n = "tab.next"                            # next
+# t.p = "tab.prev"                            # prev
+# t.1 = "tab.select:1"                        # go to; 1–9 the same
+
+# ⌃␣ s …: spaces
+# s.c = "space.new"                           # create
+# s.r = "space.rename"                        # rename
+# s.x = "space.close"                         # close
+# s.n = "dx-statusline.space-next"            # next
+# s.p = "dx-statusline.space-prev"            # prev
+# s.f = "mod.open:picker"                     # projects
+# s.1 = "dx-statusline.space-1"               # go to; 1–9 the same
+
+# ⌃␣ o …: open
+# o.a = { panel = "agenda", focus = true }    # agenda
+# o.f = { panel = "files", focus = true }     # files panel
+# o.g = { panel = "changes", focus = true }   # changes panel
+# o.n = { panel = "inbox", focus = true }     # inbox
+# o.p = { panel = "prs", focus = true }       # pull requests
+# o."," = "app.settings"                      # settings
+
+# ⌃␣ w …: vaults
+# w.1 = "dx-vault.open:1"                     # vault 1 (see [vaults] order); 1–5 the same
+# w.l = { do = "dx-vault.open:Work", label = "Work" }  # or open one by name
+
+# ⌃␣ shift-t …: theme
+# shift-t.c = "dx-statusline.theme:catppuccin"# Catppuccin
+# shift-t.t = "dx-statusline.theme:tokyo-night"# Tokyo Night
+# shift-t.r = "dx-statusline.theme:rose-pine" # Rosé Pine
+# shift-t.g = "dx-statusline.theme:gruvbox"   # Gruvbox
+# shift-t.o = "dx-statusline.theme:nord"      # Nord
+# shift-t.d = "dx-statusline.theme:dracula"   # Dracula
+# shift-t.v = "dx-statusline.theme:next-variant"# next variant
+# shift-t.n = "dx-statusline.theme:next"      # next theme
+
+# The same keys while a vault (dx-vault) shows. Keys from [keys.prefix] work
+# here too; set one here to change or unbind it for vaults only.
+[keys.vault]
+
+# Panes
+# m = "dx-statusline.vault-max"               # maximise
+# c = "dx-vault.scratch:code"                 # code
+# "`" = "dx-vault.scratch:shell"              # shell
+
+# ⌃␣ w …: vaults
+# w.c = "dx-vault.back"                       # back to code
+# w.f = "dx-vault.focus-part:browser"         # focus notes
+# w.e = "dx-vault.edit-open"                  # edit note
+# w.a = "dx-vault.ask-open"                   # ask agent
+
+# Resize mode (⌃␣ r). Actions: border:<left|down|up|right>[:big],
+# sidebar:<grow|shrink>, panel:<grow|shrink>, reset, exit.
+[keys.resize]
+# h = "border:left"                           # move the focused pane's border (:big = bigger steps)
+# j = "border:down"
+# k = "border:up"
+# l = "border:right"
+# left = "border:left"
+# down = "border:down"
+# up = "border:up"
+# right = "border:right"
+# shift-h = "border:left:big"
+# shift-j = "border:down:big"
+# shift-k = "border:up:big"
+# shift-l = "border:right:big"
+# "[" = "sidebar:shrink"                      # left sidebar
+# "]" = "sidebar:grow"
+# "shift-[" = "panel:grow"                    # right panel
+# "shift-]" = "panel:shrink"
+# 0 = "reset"                                 # both side columns back to default
+# escape = "exit"                             # leave resize mode
+# enter = "exit"
+# q = "exit"
+# r = "exit"
+# ctrl-space = "exit"
+
+# Copy mode (⌃␣ space) uses fixed vim keys: h j k l move, w b e words,
+# 0 $ line, g G top/end, v V select, y copy, / search, q leave.

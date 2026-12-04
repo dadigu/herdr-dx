@@ -1,0 +1,148 @@
+{
+  "id": "root",
+  "type": "column",
+  "background": "canvas",
+  "terminal_padding": [
+    18,
+    16
+  ],
+  "titlebar": "none",
+  "traffic_lights": [
+    12,
+    16
+  ],
+  "divider": {
+    "width": 0,
+    "color": "#00000000"
+  },
+  "children": [
+    {
+      "id": "zen-top",
+      "type": "block",
+      "size": {
+        "px": 34
+      },
+      "window_drag": true,
+      "resizable": false,
+      "content": {
+        "mod": "dx-statusline",
+        "props": {
+          "variant": "zen"
+        }
+      }
+    },
+    {
+      "id": "zen-body",
+      "type": "row",
+      "padding": [
+        0,
+        8
+      ],
+      "gap": 0,
+      "resizable": false,
+      "children": [
+        {
+          "id": "zen-left",
+          "type": "block",
+          "size": {
+            "weight": 1
+          },
+          "content": {
+            "mod": "dx-spacer"
+          }
+        },
+        {
+          "id": "main",
+          "type": "block",
+          "content": {
+            "tab": "active",
+            "pane": {
+              "header": {
+                "content": {
+                  "mod": "dx-pane"
+                },
+                "reveal": "hover",
+                "height": 30,
+                "position": "top"
+              },
+              "background": "background",
+              "border": {
+                "width": 1,
+                "color": "chrome"
+              },
+              "focus": {
+                "width": 1,
+                "color": "chrome"
+              },
+              "radius": 9,
+              "gap": 8,
+              "lone": true
+            }
+          },
+          "floating": [
+            {
+              "id": "whichkey",
+              "content": {
+                "mod": "dx-statusline",
+                "props": {
+                  "whichkey": true
+                }
+              },
+              "edge": "right",
+              "align": "end"
+            },
+            {
+              "id": "zen-pill",
+              "content": {
+                "mod": "dx-statusline",
+                "props": {
+                  "pill": true
+                }
+              },
+              "edge": "bottom",
+              "align": "center"
+            }
+          ],
+          "size": {
+            "weight": 3
+          }
+        },
+        {
+          "id": "zen-right",
+          "type": "block",
+          "size": {
+            "weight": 1
+          },
+          "content": {
+            "mod": "dx-spacer"
+          }
+        }
+      ]
+    },
+    {
+      "id": "zen-bottom",
+      "type": "block",
+      "size": {
+        "px": 24
+      },
+      "resizable": false,
+      "content": {
+        "mod": "dx-spacer"
+      }
+    },
+    {
+      "id": "dx-nav",
+      "type": "block",
+      "size": {
+        "px": 0
+      },
+      "resizable": false,
+      "content": {
+        "mod": "dx-nav"
+      }
+    }
+  ],
+  "toast": "dx-toasts",
+  "preview": "layouts/dx-zen.svg",
+  "title": "dx · zen"
+}

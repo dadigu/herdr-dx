@@ -1,0 +1,11 @@
+#!/bin/sh
+# Every commit is a conventional commit: type(scope)!: summary. See docs/releasing.md.
+msg=$(grep -v '^#' "$1" | head -n 1)
+case $msg in Merge\ * | Revert\ * | fixup!\ * | squash!\ *) exit 0 ;; esac
+if printf '%s' "$msg" | grep -q -E '^(feat|fix|perf|revert|docs|refactor|style|test|build|ci|chore)(\([a-z0-9._-]+\))?!?: .+'; then
+  exit 0
+fi
+echo "commit message isn't a conventional commit: \"$msg\"" >&2
+echo "  use type(scope): summary, e.g. \"fix(dx-vault): keep the open note on reload\"" >&2
+echo "  types: feat fix perf revert docs refactor style test build ci chore; add ! for breaking" >&2
+exit 1

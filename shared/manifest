@@ -1,0 +1,17 @@
+# mod             shared files copied into it (core -> ./kit.js, panel -> ./kit-panel.js, …)
+dx-agenda         core panel
+dx-agents         core
+dx-changes        core sidepanel
+dx-chrome         core
+dx-files          core sidepanel
+dx-inbox          core panel config toml
+dx-palette        core
+dx-pane           core
+dx-prs            core panel markdown config toml
+dx-nav            core
+dx-spaces         core
+dx-statusline     core config toml
+dx-toasts         core
+dx-vault          core markdown config toml
+dx-tabs           core
+dx-pane-header    core
