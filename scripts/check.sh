@@ -38,7 +38,14 @@ if part privacy; then
     grep -v -E 'noreply@|@example\.(com|org)|git@github\.com|@biomejs/' || true)
   if [ -n "$hits" ]; then bad "personal paths or emails:"; printf '%s\n' "$hits" | sed 's/^/        /'; else ok "no home paths or emails"; fi
   if [ -f .private-patterns ]; then
-    hits=$(files | tr '\n' '\0' | xargs -0 grep -n -I -i -F -f .private-patterns 2>/dev/null || true)
+    # The repo's own GitHub URL (github.com/<owner>/<repo>) is public by definition:
+    # a hit counts only if a pattern still matches with that URL taken out.
+    own=$(git remote get-url origin 2>/dev/null | sed -E 's#^(git@github\.com:|https://github\.com/)##; s#\.git$##')
+    hits=$(files | tr '\n' '\0' | xargs -0 grep -n -I -i -F -f .private-patterns 2>/dev/null |
+      while IFS= read -r l; do
+        rest=$l; [ -n "$own" ] && rest=$(printf '%s\n' "$l" | sed "s#github\.com/$own##g")
+        if printf '%s\n' "$rest" | grep -q -i -F -f .private-patterns; then printf '%s\n' "$l"; fi
+      done || true)
     if [ -n "$hits" ]; then bad ".private-patterns matched:"; printf '%s\n' "$hits" | sed 's/^/        /'; else ok ".private-patterns: clean"; fi
   else
     skip ".private-patterns (add one with your own names to scan for)"
