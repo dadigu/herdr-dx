@@ -50,4 +50,9 @@ Don't edit `CHANGELOG.md`, `version.txt` or the manifest by hand. To change a re
 
 - Settings › Actions › General › Workflow permissions: **Read and write**, and **Allow GitHub Actions to create and approve pull requests** (release-please needs both).
 - Settings › General › Pull Requests: allow **squash merging** only, default message **Pull request title**.
+- Settings › Rules › Rulesets: a ruleset `main` on the default branch:
+  - no deleting it, no force pushes;
+  - changes only through a pull request, squash-merged, no approval needed;
+  - the `linux`, `macos` and `conventional` checks must pass;
+  - admins may bypass only when merging a PR, for release PRs (merge with `gh pr merge --admin`), never with a direct push.
 - PRs opened by release-please don't trigger other workflows (GitHub's rule for its own token). The release PR only changes `version.txt` and the changelog, so its missing `check` run is expected.
