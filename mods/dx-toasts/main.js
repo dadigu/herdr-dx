@@ -41,7 +41,7 @@ export default class Toasts extends View {
     // A hold left by a replaced window copy can't be released by its hover-out.
     const now = Date.now();
     if (list().some((t) => t.held)) setShared("dx-toasts.list", list().map((t) => release(t, now)));
-    cx.spawn(async (cx) => {
+    cx.spawn(async (_cx) => {
       for (;;) {
         const m = /open:(\d+)$/.exec(String(await nextCommand()));
         if (m) this.open(Number(m[1]));

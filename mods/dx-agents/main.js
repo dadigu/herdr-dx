@@ -362,7 +362,7 @@ export default class Agents extends View {
     } else if (st === "done") {
       // A happy bob and confetti in every colour.
       sprite = sprite.loop("top", { from: 6, to: 4, period: 900, easing: "ease-in-out" });
-      [C.pink, C.yellow, C.blue].forEach((c, n) => bubbles.push(div().text_color(c).frames(["✦", "·", "✧", " ", "✶", "·"].slice(n).concat(["✦", "·"].slice(0, n)), 220 + n * 70)));
+      [C.pink, C.yellow, C.blue].forEach((c, n) => { bubbles.push(div().text_color(c).frames(["✦", "·", "✧", " ", "✶", "·"].slice(n).concat(["✦", "·"].slice(0, n)), 220 + n * 70)); });
     } else {
       // Sinks a little and snoozes. Static: an animation here would repaint the
       // window forever while any agent is idle.
@@ -391,7 +391,7 @@ export default class Agents extends View {
     return div().size(7).mx(3).flex_none().rounded(4).bg(a.status === "done" ? color : t.dim + "00");
   }
 
-  render(cx) {
+  render(_cx) {
     const t = theme();
     if (props()?.sortMenu) return this.sortMenu(t);
     const collapsed = narrow();

@@ -181,7 +181,8 @@ function applyKeyTable(groups, table, where) {
   const set = (list, key, v) => {
     const match = pick(list, key);
     if (!isBinding(v)) { // a group of keys
-      const g = match ?? (list.push({ key, label: v._label ?? `+${key}`, keys: [], ...(where ? { in: where } : {}) }), list.at(-1));
+      let g = match;
+      if (!g) { g = { key, label: v._label ?? `+${key}`, keys: [], ...(where ? { in: where } : {}) }; list.push(g); }
       if (!g.keys) { console.log(`${CONFIG_FILE}: ${key} is a key, not a group`); return; }
       for (const [k, x] of Object.entries(v)) if (k !== "_label") set(g.keys, k, x);
       return;
@@ -459,7 +460,7 @@ export default class Statusline extends View {
     const parts = ["vault-note", "agent-col", "vault-sessions", "main"];
     const hidden = parts.filter((id) => findNode(tree, id)?.hidden);
     if (hidden.length) {
-      hidden.forEach((id) => run("layout.show", { id }));
+      hidden.forEach((id) => { run("layout.show", { id }); });
       await this.refocus(this.maxFocus, cx);
       return;
     }
@@ -468,7 +469,7 @@ export default class Statusline extends View {
     const part = block ? "note" : this.prevPart === "sessions" ? "sessions" : this.prevPart ? "note" : "chat";
     this.maxFocus = block ? { terminal: f.terminal } : part === "chat" ? { pane: this.prevPane ?? f?.pane } : { part };
     const hide = { chat: ["vault-note", "vault-sessions"], note: ["agent-col"], sessions: ["vault-note", "main"] }[part];
-    hide.filter((id) => findNode(tree, id)).forEach((id) => run("layout.hide", { id }));
+    hide.filter((id) => findNode(tree, id)).forEach((id) => { run("layout.hide", { id }); });
     await this.refocus(this.maxFocus, cx);
   }
 
@@ -682,7 +683,7 @@ export default class Statusline extends View {
   // (Re)starts the wait before the which-key list shows.
   waitWhichKey(cx) {
     const token = (this.token = (this.token ?? 0) + 1);
-    cx.timer.after(WHICHKEY_MS, (cx) => {
+    cx.timer.after(WHICHKEY_MS, (_cx) => {
       if (!this.armed || this.token !== token) return;
       setShared("dx-statusline.whichkey", true);
     });

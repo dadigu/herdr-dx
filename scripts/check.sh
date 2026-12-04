@@ -59,7 +59,9 @@ if part code; then
   js=$(files | grep -E '\.js$' | grep -v -E '/kit(-[a-z]+)?\.js$')
   err=$(for f in $js; do node --check "$f" 2>&1 | head -5; done)
   if [ -z "$err" ]; then ok "node --check"; else bad "syntax:"; printf '%s\n' "$err" | sed 's/^/        /'; fi
-  if have biome; then BIOME=biome; elif have npx; then BIOME="npx --yes @biomejs/biome@1.9.4"; else BIOME=; fi
+  # Biome 2 (biome.json's schema); CI pins the same version.
+  if have biome && biome --version 2>/dev/null | grep -q ' 2\.'; then BIOME=biome
+  elif have npx; then BIOME="npx --yes @biomejs/biome@2.6.10"; else BIOME=; fi
   if [ -n "$BIOME" ]; then
     if $BIOME lint --max-diagnostics=50 >/tmp/dx-biome.$$ 2>&1; then ok "biome lint"; else bad "biome lint:"; sed 's/^/        /' /tmp/dx-biome.$$ | head -60; fi
     rm -f /tmp/dx-biome.$$

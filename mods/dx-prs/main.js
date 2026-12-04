@@ -18,7 +18,7 @@ import { View, div, svg, image } from "gpui-kit";
 import { h_flex, v_flex, ScrollHandle } from "gpui-base";
 import { exec, focused, run, home, appHome, props, openOverlay, shared, notify, checking, window } from "herdr";
 import * as fs from "fs/promises";
-import { C, T, ICON, setSharedIfChanged, expandHome, missing, loginArgv, openUrl, isMac } from "./kit.js";
+import { C, ICON, setSharedIfChanged, expandHome, missing, loginArgv, openUrl, isMac } from "./kit.js";
 import { config, asList } from "./kit-config.js";
 import { panelFocus, panelLeave, commandLoop, listKeys, copyFlash, reveal, syncedText, panelHeader, seg, segBar, panelFooter, errorCard, listRow, emptyState, setupState, panelCard, watchBlur } from "./kit-panel.js";
 import { Dialog, dialogSize } from "./dialogs.js";
@@ -47,7 +47,7 @@ function listQuery(tabs, repo, all) {
   const parts = ["viewer { login }"];
   if (tabs.includes("repo")) parts.push(search("repo", `${OPEN} repo:${repo}`));
   if (tabs.includes("mine")) parts.push(search("mine", `${OPEN} author:@me`));
-  if (tabs.includes("all")) all.forEach((q, i) => parts.push(search(`all${i}`, q)));
+  if (tabs.includes("all")) all.forEach((q, i) => { parts.push(search(`all${i}`, q)); });
   return `{ ${parts.join("\n")} }`;
 }
 const nodesOf = (s) => (s?.nodes ?? []).filter((n) => n && n.number);
@@ -185,7 +185,7 @@ export default class Prs extends View {
     for (const k of TABS) for (const p of this.data[k]) { logins.add(p.author); for (const l of [...p.requested, ...p.reviewers]) logins.add(l); }
     const todo = [...logins].filter((l) => l && l !== "ghost" && !this.avatarTried.has(l));
     if (!todo.length) return;
-    todo.forEach((l) => this.avatarTried.add(l));
+    todo.forEach((l) => { this.avatarTried.add(l); });
     cx.spawn(async (cx) => {
       const dir = `${appHome()}/${AVATAR_DIR}`;
       await fs.mkdir(dir, { recursive: true }).catch(() => {});

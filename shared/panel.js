@@ -89,7 +89,7 @@ export const syncedText = (at) => {
 
 // Panel header: icon + title, a loading pulse (or `loading` as an element),
 // `right` extras, then `below` (tabs, banners).
-export function panelHeader({ icon, title, loading, active = false, right = [], below = [] }) {
+export function panelHeader({ icon, title, loading, right = [], below = [] }) {
   const busy = loading && typeof loading === "object" ? loading : loading ? pulse(12, true) : null;
   return v_flex().flex_none().px(12).pt(12).pb(10).gap(10)
     .child(h_flex().items_center().gap(8)
