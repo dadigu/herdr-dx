@@ -61,4 +61,4 @@ To show Claude Code's details in the bar, use `extras/claude-statusline.sh` as C
 | Toasts | `dx-toasts` | Notifications at the top centre; ⌘O opens one. |
 | Scratch shell | `dx-scratch` | ⌃␣ ↵ |
 | Navigation | `dx-nav` | ⌃h/j/k/l across panes and Neovim splits. Neovim needs `extras/nvim-herdr.lua`. Without it, keys still pass through, with a short lag. |
-| File links | `dx-nvim-links` | ⌘-click a path in any terminal to open it in Neovim at its line (in the Neovim already running in the space, else a new pane). In `dx-vault`, a note opens in the note view. |
+| File links | `dx-nvim-links` | ⌘-click a path in any terminal to open it in Neovim at its line (in the Neovim already running in the space, else a new pane). In `dx-vault`, a note opens in the note view. On macOS, an image opens in Quick Look (Esc closes it). |

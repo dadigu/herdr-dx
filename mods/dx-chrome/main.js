@@ -17,7 +17,9 @@ export default class WorkspaceChrome extends View {
     const collapsed = narrow();
     // Footer: one compact row. Settings on the left, "add machine" as an icon on the right.
     if (props()?.footer) {
-      const ready = Boolean(updates().app.ready);
+      const u = updates();
+      // "Notify only" never downloads, so `ready` stays null: show the dot for `available` too.
+      const ready = Boolean(u.app.ready || (u.mode === "notify" && u.app.available));
       const iconBtn = (id, icon, tip, action) => div().id(id).size(26).flex_none().flex().items_center().justify_center().rounded(7)
         .text_color(t.dim).hover(s => s.bg(C.surface0).text_color(t.foreground)).cursor_pointer().tooltip(tip).on_click(action)
         .child(svg(WC(icon)).size(14));

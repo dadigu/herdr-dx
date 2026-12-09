@@ -5,14 +5,31 @@
 //     by nvim/lua/config/keymaps.lua) and that pane takes focus.
 //   - no nvim in the space: a new pane to the right runs `nvim +line file`.
 //   - a vault note (.md) clicked in vault mode: shown in the vault's note view.
-//   - images, PDFs, archives, media, folders, other machines: "pass", so
+//   - images (macOS): Quick Look, raised to the front so Esc closes it (qlmanage never
+//     takes focus by itself; same trick as the `ql` zsh function).
+//   - PDFs, archives, media, folders, other machines: "pass", so
 //     Herdr's usual opener handles them.
-import { panes, spaces, run, exec, home, shared } from "herdr";
+import { panes, spaces, run, exec, home, shared, window } from "herdr";
 
+const IMAGE = /\.(png|jpe?g|gif|webp|heic|tiff?|bmp|svg)$/i;
 const BINARY = /\.(png|jpe?g|gif|webp|svg|ico|icns|pdf|zip|gz|tgz|xz|dmg|pkg|mp4|mov|webm|mp3|wav|woff2?|ttf|otf)$/i;
 
 // Vim command-line escape for a file name (spaces, %, #, |, etc.).
 const fnameescape = (p) => p.replace(/[ \\%#|"'!<>$*?[\]{}`]/g, (c) => "\\" + c);
+
+// Detached qlmanage, then activate it by pid (works under any window manager).
+const QUICK_LOOK = `qlmanage -p "$1" >/dev/null 2>&1 &
+osascript -l JavaScript -e 'function run(argv) {
+  ObjC.import("AppKit"); const pid = Number(argv[0]);
+  for (let i = 0; i < 40; i++) {
+    const app = $.NSRunningApplication.runningApplicationWithProcessIdentifier(pid);
+    if (app && !app.isNil()) {
+      app.activateWithOptions(3);
+      if ($.NSWorkspace.sharedWorkspace.frontmostApplication.processIdentifier == pid) return;
+    }
+    delay(0.05);
+  }
+}' $! >/dev/null 2>&1`;
 
 // Without Neovim, every click goes to Herdr's usual opener. Checked once.
 let hasNvim = null;
@@ -21,6 +38,10 @@ export async function handleLink({ link, source }) {
   if (link.kind !== "file" || !link.path || source.machine) return "pass";
   if (hasNvim === null) hasNvim = await exec("sh", ["-c", "command -v nvim"]).then((r) => r.code === 0, () => false);
   const path = link.path;
+  if (IMAGE.test(path) && window()?.platform === "macos") {
+    const r = await exec("sh", ["-c", QUICK_LOOK, "sh", path]).catch(() => null);
+    return r ? "handled" : "pass";
+  }
   if (BINARY.test(path)) return "pass";
   const isFile = await exec("test", ["-f", path]).then((r) => r.code === 0).catch(() => false);
   if (!isFile) return "pass";
