@@ -1,6 +1,7 @@
 // Workspace spaces: stable colored avatars, worktrees under their checkout,
 // grouped by machine when more than one is known. After a space's name, the repo
-// its first terminal is in now, only where unusual: branch, ahead/behind. Agent state lives in the agents list, not here. Click to
+// its first terminal is in now, only where unusual: branch, ahead/behind.
+// Avatars carry the space's busiest agent state (see mark()). Click to
 // switch, right-click for its menu, drag to reorder.
 // Talks to: reads+writes shared "space.colors" (avatar colours, also read by
 // other mods); opens the "menu" overlay; hides Obsidian vault spaces (vault
@@ -49,7 +50,7 @@ function detectKind(files, pkg, top) {
   if (has("Dockerfile") || has("docker-compose.yml") || has("compose.yml")) return "docker";
   return null;
 }
-const RANKS = { blocked: 3, working: 2, done: 1 };
+const RANKS = { blocked: 3, working: 2, done: 1, idle: 0.5 };
 
 // Where a space is now: its first terminal's live folder, else where it was made.
 // `ps`: panes(), read once by the caller (each read copies every pane).
@@ -91,7 +92,18 @@ const MARK = { ansi6: "teal", ansi3: "peach", ansi4: "blue", ansi5: "mauve", ans
 
 // A space speaks up only when something in it needs you.
 function glyph(status) {
-  return status === "blocked" || status === "done" ? "●" : "·";
+  return status === "done" ? "●" : status === "blocked" || status === "idle" ? "○" : "·";
+}
+
+// An agent state as one small circle, the same size for every state: done is
+// filled green, blocked an outline in yellow (pulsing: it waits on you), idle a
+// quiet grey outline. Working draws the equalizer instead; others, nothing.
+function mark(state, size) {
+  const c = div().size(size).rounded(size / 2).flex_none();
+  if (state === "done") return c.bg(C.green);
+  if (state === "blocked") return c.border(1.5).border_color(C.yellow).loop("opacity", { from: 0.5, to: 1, period: 900 });
+  if (state === "idle") return c.border(1.5).border_color(C.overlay1);
+  return null;
 }
 
 function tone(t, status) {
@@ -535,23 +547,22 @@ export default class Spaces extends View {
     return this.kinds[folder];
   }
 
-  // The busiest state among a space's agents (blocked > working > done), or
-  // null. this.states is read once per render (see render).
+  // The busiest state among a space's agents (blocked > working > done > idle),
+  // or null. this.states is read once per render (see render).
   agentState(w) {
     return this.states.get(w.id) ?? null;
   }
 
   // A worktree row's branch icon: the equalizer while its agents work, else
-  // the grey branch. Waiting/done get the same dot as the avatars, hung in
-  // front of the icon (absolute, so the row's indent and spacing don't move).
+  // the grey branch, with the avatars' state mark hung in front of it
+  // (absolute, so the row's indent and spacing don't move).
   treeIcon(w, t) {
     const state = this.agentState(w);
     if (state === "working") return div().size(13).flex_none().flex().items_center().justify_center().child(pulse(10));
-    const dot = state === "blocked" ? C.yellow : state === "done" ? C.green : null;
+    const m = mark(state, 6);
     return div().relative().size(13).flex_none()
       .child(svg("mods/workspace-chrome/branch.svg").size(13).text_color(t.dim))
-      .when(Boolean(dot), (el) => el.child(div().absolute().left(-10).top(3.5).size(6).rounded(3).bg(dot)
-        .when(state === "blocked", (d) => d.loop("opacity", { from: 0.5, to: 1, period: 900 }))));
+      .when(Boolean(m), (el) => el.child(div().absolute().left(-10).top(3.5).child(m)));
   }
 
   // The tile: the project's icon, or its agents' state when they're up to something.
@@ -564,13 +575,13 @@ export default class Spaces extends View {
     const glyph = kind
       ? svg(`icons/${kind[0]}.svg`).size(13).text_color(color)
       : div().text_size(11).font_bold().text_color(color).child([...w.name][0]?.toUpperCase() ?? "?");
-    // A corner dot, same colors as worktree rows: yellow waits on you, green is done.
-    const dot = state === "blocked" ? C.yellow : state === "done" ? C.green : null;
+    // The state mark in the corner, on a ring of the row's background so it
+    // stands off the tile.
+    const m = mark(state, 7);
     return tile.bg(`${color}26`)
       .child(glyph)
-      .when(Boolean(dot), (el) => el.child(div().absolute().top(-3).right(-3).size(9).rounded(5).bg(dot)
-        .border_2().border_color(w.active ? C.surface0 : t.chrome)
-        .when(state === "blocked", (d) => d.loop("opacity", { from: 0.5, to: 1, period: 900 }))));
+      .when(Boolean(m), (el) => el.child(div().absolute().top(-3).right(-3).size(11).rounded(6)
+        .flex().items_center().justify_center().bg(w.active ? C.surface0 : t.chrome).child(m)));
   }
 
   compact({ w, i }, t) {
